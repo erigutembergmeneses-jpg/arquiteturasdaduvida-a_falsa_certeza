@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Falsa Certeza · Vieses que condenam inocentes</title>
+    
+    <!-- Meta tags para SEO e compartilhamento -->
+    <meta name="description" content="Entenda como o viés de confirmação e a falácia do promotor podem condenar inocentes. Caso real Nealon/Gregory, quiz interativo e simulador para o Brasil.">
+    <meta name="keywords" content="viés de confirmação, falácia do promotor, innocence project, erro judiciário, condenação injusta">
+    <meta name="author" content="Projeto A Falsa Certeza">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://seudominio.github.io/a-falsa-certeza/">
+    <meta property="og:title" content="A Falsa Certeza · Vieses que condenam inocentes">
+    <meta property="og:description" content="Quiz interativo revela como nosso cérebro pode cometer erros fatais na investigação criminal.">
+    <meta property="og:image" content="assets/images/og-image.jpg">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    
+    <!-- Fontes do Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Open+Sans:wght@400;600&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome para ícones (versão gratuita) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS principal -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- HEADER / NAVEGAÇÃO -->
+    <header class="header">
+        <div class="container header-container">
+            <div class="logo">
+                <img src="assets/images/logo.svg" alt="A Falsa Certeza" class="logo-img" width="40" height="40">
+                <span class="logo-text">A Falsa Certeza</span>
+            </div>
+            
+            <!-- Menu desktop -->
+            <nav class="nav-desktop">
+                <ul class="nav-list">
+                    <li><a href="#quiz" class="nav-link">Quiz</a></li>
+                    <li><a href="#vieses" class="nav-link">Vieses</a></li>
+                    <li><a href="#caso-real" class="nav-link">Caso Nealon/Gregory</a></li>
+                    <li><a href="#calculadora" class="nav-link">Calculadora</a></li>
+                    <li><a href="#brasil" class="nav-link">Brasil</a></li>
+                </ul>
+            </nav>
+            
+            <!-- Menu mobile (hambúrguer) -->
+            <button class="menu-mobile-btn" id="menuToggle" aria-label="Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        
+        <!-- Menu mobile dropdown -->
+        <div class="menu-mobile" id="menuMobile">
+            <ul class="menu-mobile-list">
+                <li><a href="#quiz" class="menu-mobile-link">Quiz</a></li>
+                <li><a href="#vieses" class="menu-mobile-link">Vieses</a></li>
+                <li><a href="#caso-real" class="menu-mobile-link">Caso Nealon/Gregory</a></li>
+                <li><a href="#calculadora" class="menu-mobile-link">Calculadora</a></li>
+                <li><a href="#brasil" class="menu-mobile-link">Brasil</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO SECTION com quiz embutido -->
+        <section id="quiz" class="hero-section">
+            <div class="container">
+                <div class="hero-grid">
+                    <div class="hero-content">
+                        <h1 class="hero-title">VOCÊ CAIRIA NA <span class="text-red">MESMA ARMADILHA</span>?</h1>
+                        <p class="hero-subtitle">Um caso real. 22 anos perdidos. Um erro de raciocínio que pode acontecer com qualquer um.</p>
+                        
+                        <!-- Ilustração (visível em mobile) -->
+                        <div class="hero-illustration-mobile">
+                            <img src="assets/images/hero-illustration.svg" alt="Detetive com lupa" class="hero-img">
+                        </div>
+                        
+                        <!-- Call to action para o quiz -->
+                        <div class="hero-cta">
+                            <a href="#quiz-container" class="btn btn-primary btn-large" id="startQuizBtn">COMEÇAR INVESTIGAÇÃO <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                        
+                        <!-- Destaques -->
+                        <div class="hero-highlights">
+                            <div class="highlight-item">
+                                <i class="fas fa-hourglass-half"></i>
+                                <span>5-7 minutos</span>
+                            </div>
+                            <div class="highlight-item">
+                                <i class="fas fa-brain"></i>
+                                <span>3 vieses cognitivos</span>
+                            </div>
+                            <div class="highlight-item">
+                                <i class="fas fa-scale-balanced"></i>
+                                <span>Caso real</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="hero-illustration">
+                        <img src="assets/images/hero-illustration.svg" alt="Detetive com lupa focando no lugar errado" class="hero-img">
+                    </div>
+                </div>
+                
+                <!-- QUIZ CONTAINER (inicialmente oculto) -->
+                <div class="quiz-container" id="quizContainer" style="display: none;">
+                    <div class="quiz-header">
+                        <h2 class="quiz-title">INVESTIGAÇÃO: CASO PAULA</h2>
+                        <div class="quiz-progress">
+                            <span class="progress-step" id="currentStep">1</span>/<span id="totalSteps">3</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progressFill" style="width: 33.33%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 1 (visível inicialmente) -->
+                    <div class="quiz-step active" id="step1">
+                        <div class="step-context">
+                            <div class="context-icon"><i class="fas fa-map-pin"></i></div>
+                            <div class="context-text">
+                                <h3>CENÁRIO 1: A SUSPEITA INICIAL</h3>
+                                <p>"Uma jovem, Paula, desapareceu. O último local onde foi vista é perto da casa de Carlos, um homem com passagem por perturbação da ordem há 5 anos. A família diz que ela nunca sumiria voluntariamente."</p>
+                            </div>
+                        </div>
+                        
+                        <div class="step-question">
+                            <p class="question-text">Qual sua primeira ação como detetive?</p>
+                            
+                            <div class="options-grid">
+                                <div class="option-card" data-option="1a" data-bias="confirmation">
+                                    <div class="option-letter">A</div>
+                                    <div class="option-content">
+                                        <p class="option-title">Interrogar a família</p>
+                                        <p class="option-desc">Aprofundar a vida pessoal de Paula (possível fuga, depressão)</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="option-card" data-option="1b" data-bias="confirmation">
+                                    <div class="option-letter">B</div>
+                                    <div class="option-content">
+                                        <p class="option-title">Interrogar Carlos</p>
+                                        <p class="option-desc">Ir à casa dele por ser o mais próximo do local e ter antecedentes</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="option-card" data-option="1c" data-bias="neutral">
+                                    <div class="option-letter">C</div>
+                                    <div class="option-content">
+                                        <p class="option-title">Esperar mais 24h</p>
+                                        <p class="option-desc">Adultos desaparecem e podem voltar</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="step-navigation">
+                            <button class="btn btn-secondary" disabled>Anterior</button>
+                            <button class="btn btn-primary next-step" data-next="2" disabled>PRÓXIMO <i class="fas fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 2 (inicialmente oculto) -->
+                    <div class="quiz-step" id="step2">
+                        <div class="step-context">
+                            <div class="context-icon"><i class="fas fa-fingerprint"></i></div>
+                            <div class="context-text">
+                                <h3>CENÁRIO 2: A COLETA DE PROVAS</h3>
+                                <p>"Você decidiu interrogar Carlos. Ele é nervoso, sua versão sobre onde estava é um pouco confusa e ele muda alguns detalhes menores. Ao revistar sua casa, encontra um canivete no fundo de uma gaveta."</p>
+                            </div>
+                        </div>
+                        
+                        <div class="step-question">
+                            <p class="question-text">Como você interpreta o nervosismo de Carlos e o canivete?</p>
+                            
+                            <div class="options-grid">
+                                <div class="option-card" data-option="2a" data-bias="interpretation">
+                                    <div class="option-letter">A</div>
+                                    <div class="option-content">
+                                        <p class="option-title">Sinais de culpa</p>
+                                        <p class="option-desc">Inocentes não ficam tão nervosos. O canivete pode ser a arma.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="option-card" data-option="2b" data-bias="neutral">
+                                    <div class="option-letter">B</div>
+                                    <div class="option-content">
+                                        <p class="option-title">Aprofundar investigação</p>
+                                        <p class="option-desc">Nervosismo é comum. Canivete é item comum. Investigar passado de Paula.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="option-card" data-option="2c" data-bias="confirmation">
+                                    <div class="option-letter">C</div>
+                                    <div class="option-content">
+                                        <p class="option-title">Manter suspeita</p>
+                                        <p class="option-desc">Preciso de mais provas, mas ele é meu principal suspeito.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="step-navigation">
+                            <button class="btn btn-secondary prev-step" data-prev="1"><i class="fas fa-arrow-left"></i> Anterior</button>
+                            <button class="btn btn-primary next-step" data-next="3" disabled>PRÓXIMO <i class="fas fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 3 (inicialmente oculto) -->
+                    <div class="quiz-step" id="step3">
+                        <div class="step-context">
+                            <div class="context-icon"><i class="fas fa-comment"></i></div>
+                            <div class="context-text">
+                                <h3>CENÁRIO 3: A "CONFISSÃO" E A ESTATÍSTICA</h3>
+                                <p>"Após horas de interrogatório, Carlos, exausto e pressionado, diz: 'Está bem, talvez eu tenha brigado com ela, mas não a matei!'. A promotoria calcula que a chance de uma mulher ser morta por um conhecido é muito maior do que por um estranho."</p>
+                            </div>
+                        </div>
+                        
+                        <div class="step-question">
+                            <p class="question-text">Você acha que a frase de Carlos e o argumento da promotora são provas sólidas?</p>
+                            
+                            <div class="options-grid">
+                                <div class="option-card" data-option="3a" data-bias="prosecutor">
+                                    <div class="option-letter">A</div>
+                                    <div class="option-content">
+                                        <p class="option-title">Sim</p>
+                                        <p class="option-desc">Ele confessou e a estatística mostra que é sempre o parceiro.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="option-card" data-option="3b" data-bias="neutral">
+                                    <div class="option-letter">B</div>
+                                    <div class="option-content">
+                                        <p class="option-title">Não</p>
+                                        <p class="option-desc">Pode ser falso interrogatório e a estatística não se aplica sem outras evidências.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="step-navigation">
+                            <button class="btn btn-secondary prev-step" data-prev="2"><i class="fas fa-arrow-left"></i> Anterior</button>
+                            <button class="btn btn-primary" id="finishQuiz" disabled>VER RESULTADO <i class="fas fa-chart-pie"></i></button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- RESULTADO DO QUIZ (inicialmente oculto) -->
+                <div class="quiz-result" id="quizResult" style="display: none;">
+                    <div class="result-header">
+                        <h2 class="result-title">SEU RESULTADO</h2>
+                        <div class="result-score-container">
+                            <div class="result-circle">
+                                <svg viewBox="0 0 36 36" class="circular-chart">
+                                    <path class="circle-bg"
+                                        d="M18 2.0845
+                                        a 15.9155 15.9155 0 0 1 0 31.831
+                                        a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                    <path class="circle-fill" id="scoreCircle"
+                                        stroke-dasharray="30, 100"
+                                        d="M18 2.0845
+                                        a 15.9155 15.9155 0 0 1 0 31.831
+                                        a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                    <text x="18" y="20.35" class="percentage" id="scoreText">1/3</text>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="result-analysis" id="resultAnalysis">
+                        <!-- Resultados serão preenchidos via JS -->
+                    </div>
+                    
+                    <div class="result-actions">
+                        <button class="btn btn-secondary" id="refazerQuiz"><i class="fas fa-redo"></i> Refazer Quiz</button>
+                        <a href="#vieses" class="btn btn-primary" id="continueToVieses">ENTENDER VIESES <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO: REVELAÇÃO DOS VIESES -->
+        <section id="vieses" class="vieses-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">A CIÊNCIA DOS ERROS</span>
+                    <h2 class="section-title">POR QUE NOSSO CÉREBRO <span class="text-red">NOS ENGANA</span></h2>
+                    <p class="section-subtitle">Mecanismos cognitivos que levam a condenações injustas</p>
+                </div>
+                
+                <div class="vieses-grid">
+                    <!-- Card Viés de Confirmação -->
+                    <div class="bias-card" id="bias-confirmation">
+                        <div class="bias-icon">
+                            <i class="fas fa-search" style="color: #C62828;"></i>
+                        </div>
+                        <h3 class="bias-title">VIÉS DE CONFIRMAÇÃO</h3>
+                        <p class="bias-subtitle">"A tendência a ver o que esperamos"</p>
+                        <p class="bias-preview">Nosso cérebro busca provas que confirmem o que já acreditamos...</p>
+                        <button class="bias-expand-btn" data-bias="confirmation">VER MAIS <i class="fas fa-chevron-down"></i></button>
+                        
+                        <div class="bias-expanded" id="expand-confirmation" style="display: none;">
+                            <div class="bias-animation">
+                                <!-- Animação simples via CSS/HTML -->
+                                <div class="animation-container">
+                                    <div class="detective"></div>
+                                    <div class="evidence-stream">
+                                        <div class="evidence red"></div>
+                                        <div class="evidence green"></div>
+                                        <div class="evidence red"></div>
+                                        <div class="evidence green"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bias-description">
+                                <h4>O QUE É:</h4>
+                                <p>O viés de confirmação é a tendência de procurar, interpretar e favorecer informações que confirmem nossas crenças pré-existentes, ignorando ou desvalorizando evidências contrárias.</p>
+                                
+                                <h4>NO CASO NEALON/GREGORY:</h4>
+                                <p>Os investigadores acreditaram que Gregory era culpado desde o início. Cada movimento nervoso, cada contradição menor foi interpretada como evidência de culpa, enquanto pistas sobre o verdadeiro assassino foram ignoradas.</p>
+                                
+                                <h4>EXEMPLO COTIDIANO:</h4>
+                                <p>Se você acredita que uma pessoa é rude, cada comentário neutro será interpretado como grosseria, e atos gentis serão vistos como exceção ou falsidade.</p>
+                            </div>
+                            <button class="bias-collapse-btn">VER MENOS <i class="fas fa-chevron-up"></i></button>
+                        </div>
+                    </div>
+                    
+                    <!-- Card Falácia do Promotor -->
+                    <div class="bias-card" id="bias-prosecutor">
+                        <div class="bias-icon">
+                            <i class="fas fa-scale-balanced" style="color: #C62828;"></i>
+                        </div>
+                        <h3 class="bias-title">FALÁCIA DO PROMOTOR</h3>
+                        <p class="bias-subtitle">"O erro de ignorar a raridade"</p>
+                        <p class="bias-preview">Confundir a probabilidade de uma evidência aparecer com a probabilidade de inocência...</p>
+                        <button class="bias-expand-btn" data-bias="prosecutor">VER MAIS <i class="fas fa-chevron-down"></i></button>
+                        
+                        <div class="bias-expanded" id="expand-prosecutor" style="display: none;">
+                            <div class="bias-description">
+                                <h4>O QUE É:</h4>
+                                <p>A falácia do promotor ocorre quando se confunde a probabilidade de uma evidência incriminar uma pessoa inocente com a probabilidade de a pessoa ser culpada dada aquela evidência.</p>
+                                
+                                <h4>NO CASO NEALON/GREGORY:</h4>
+                                <p>O promotor argumentou que, estatisticamente, a maioria das mulheres mortas o são por parceiros, ignorando que Gregory poderia ser um inocente entre milhões.</p>
+                                
+                                <h4>EXEMPLO CLÁSSICO:</h4>
+                                <p>Uma evidência que aparece em 1% da população (como um tipo sanguíneo raro) significa que em uma cidade de 1 milhão, 10.000 pessoas compartilham essa característica. A probabilidade de um específico portador ser o culpado é de 1 em 10.000, não 99%.</p>
+                            </div>
+                            <button class="bias-collapse-btn">VER MENOS <i class="fas fa-chevron-up"></i></button>
+                        </div>
+                    </div>
+                    
+                    <!-- Card Falso Interrogatório -->
+                    <div class="bias-card" id="bias-interrogation">
+                        <div class="bias-icon">
+                            <i class="fas fa-comment-dots" style="color: #C62828;"></i>
+                        </div>
+                        <h3 class="bias-title">FALSO INTERROGATÓRIO</h3>
+                        <p class="bias-subtitle">"Confissões sob pressão"</p>
+                        <p class="bias-preview">Técnicas coercitivas podem levar inocentes a confessar...</p>
+                        <button class="bias-expand-btn" data-bias="interrogation">VER MAIS <i class="fas fa-chevron-down"></i></button>
+                        
+                        <div class="bias-expanded" id="expand-interrogation" style="display: none;">
+                            <div class="bias-description">
+                                <h4>O QUE É:</h4>
+                                <p>O falso interrogatório ocorre quando técnicas de pressão psicológica (privação de sono, isolamento, promessas de pena menor) levam um inocente a confessar um crime que não cometeu.</p>
+                                
+                                <h4>NO CASO NEALON/GREGORY:</h4>
+                                <p>Após horas de interrogatório exaustivo, Gregory fez declarações ambíguas que foram interpretadas como confissão, embora nunca tenha admitido o assassinato.</p>
+                                
+                                <h4>DADOS:</h4>
+                                <p>Estudos do Innocence Project mostram que cerca de 25% das condenações injustas envolveram confissões falsas.</p>
+                            </div>
+                            <button class="bias-collapse-btn">VER MENOS <i class="fas fa-chevron-up"></i></button>
+                        </div>
+                    </div>
+                    
+                    <!-- Card Desconsideração de Evidências -->
+                    <div class="bias-card" id="bias-evidence">
+                        <div class="bias-icon">
+                            <i class="fas fa-chain-broken" style="color: #C62828;"></i>
+                        </div>
+                        <h3 class="bias-title">DESCONSIDERAÇÃO DE EVIDÊNCIAS EXCLUDENTES</h3>
+                        <p class="bias-subtitle">"Ignorar o que não confirma a tese"</p>
+                        <p class="bias-preview">Provas que apontam para outros suspeitos são deixadas de lado...</p>
+                        <button class="bias-expand-btn" data-bias="evidence">VER MAIS <i class="fas fa-chevron-down"></i></button>
+                        
+                        <div class="bias-expanded" id="expand-evidence" style="display: none;">
+                            <div class="bias-description">
+                                <h4>O QUE É:</h4>
+                                <p>Uma vez que um suspeito é definido, evidências que apontam para outras direções tendem a ser minimizadas, ignoradas ou ativamente suprimidas.</p>
+                                
+                                <h4>NO CASO NEALON/GREGORY:</h4>
+                                <p>Havia relatos de um homem estranho na área, mas essas pistas nunca foram investigadas a fundo porque o foco já estava em Gregory.</p>
+                                
+                                <h4>CONSEQUÊNCIA:</h4>
+                                <p>O verdadeiro assassino continuou livre por 22 anos, podendo cometer outros crimes.</p>
+                            </div>
+                            <button class="bias-collapse-btn">VER MENOS <i class="fas fa-chevron-up"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO: CASO REAL (LINHA DO TEMPO) -->
+        <section id="caso-real" class="caso-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">CASO REAL</span>
+                    <h2 class="section-title">NEALON / GREGORY: <span class="text-red">22 ANOS PERDIDOS</span></h2>
+                    <p class="section-subtitle">A história de John Gregory, condenado injustamente pelo assassinato de Helen Nealon</p>
+                </div>
+                
+                <div class="timeline">
+                    <!-- Timeline item 1 -->
+                    <div class="timeline-item">
+                        <div class="timeline-marker">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-year">1978</div>
+                        </div>
+                        <div class="timeline-content" data-doc="doc1">
+                            <div class="timeline-icon"><i class="fas fa-user"></i></div>
+                            <div class="timeline-text">
+                                <h3>Desaparecimento de Helen Nealon</h3>
+                                <p>Helen, 24 anos, desaparece após sair para encontrar amigos. Seu corpo é encontrado semanas depois.</p>
+                                <button class="timeline-doc-btn" data-doc="doc1"><i class="fas fa-file-alt"></i> Ver documento</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Timeline item 2 -->
+                    <div class="timeline-item">
+                        <div class="timeline-marker">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-year">1978</div>
+                        </div>
+                        <div class="timeline-content" data-doc="doc2">
+                            <div class="timeline-icon"><i class="fas fa-search"></i></div>
+                            <div class="timeline-text">
+                                <h3>Investigação focada em Gregory</h3>
+                                <p>John Gregory, ex-namorado de Helen, torna-se o principal suspeito. Detetives ignoram outras pistas.</p>
+                                <button class="timeline-doc-btn" data-doc="doc2"><i class="fas fa-file-alt"></i> Ver relatório</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Timeline item 3 -->
+                    <div class="timeline-item">
+                        <div class="timeline-marker">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-year">1978</div>
+                        </div>
+                        <div class="timeline-content" data-doc="doc3">
+                            <div class="timeline-icon"><i class="fas fa-comment"></i></div>
+                            <div class="timeline-text">
+                                <h3>Interrogatório de Gregory</h3>
+                                <p>Após horas de interrogatório, Gregory faz declarações contraditórias. A polícia interpreta como confissão.</p>
+                                <button class="timeline-doc-btn" data-doc="doc3"><i class="fas fa-file-alt"></i> Ver transcrição</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Timeline item 4 -->
+                    <div class="timeline-item">
+                        <div class="timeline-marker">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-year">1979</div>
+                        </div>
+                        <div class="timeline-content" data-doc="doc4">
+                            <div class="timeline-icon"><i class="fas fa-gavel"></i></div>
+                            <div class="timeline-text">
+                                <h3>Julgamento e condenação</h3>
+                                <p>Promotor usa falácia estatística: "A probabilidade de ele ser inocente é ínfima". Gregory é condenado.</p>
+                                <button class="timeline-doc-btn" data-doc="doc4"><i class="fas fa-file-alt"></i> Ver alegações</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Timeline item 5 -->
+                    <div class="timeline-item">
+                        <div class="timeline-marker">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-year">2000</div>
+                        </div>
+                        <div class="timeline-content" data-doc="doc5">
+                            <div class="timeline-icon"><i class="fas fa-dna"></i></div>
+                            <div class="timeline-text">
+                                <h3>DNA inocenta Gregory</h3>
+                                <p>Testes de DNA em evidências preservadas apontam para outro homem, já falecido. Gregory é libertado.</p>
+                                <button class="timeline-doc-btn" data-doc="doc5"><i class="fas fa-file-alt"></i> Ver laudo</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Modal para documentos (inicialmente oculto) -->
+                <div class="document-modal" id="documentModal">
+                    <div class="modal-overlay"></div>
+                    <div class="modal-content">
+                        <button class="modal-close"><i class="fas fa-times"></i></button>
+                        <div class="modal-body" id="modalBody">
+                            <!-- Conteúdo preenchido via JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO: CALCULADORA DA FALÁCIA DO PROMOTOR -->
+        <section id="calculadora" class="calculadora-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">FERRAMENTA</span>
+                    <h2 class="section-title">CALCULADORA DA <span class="text-red">FALÁCIA DO PROMOTOR</span></h2>
+                    <p class="section-subtitle">Entenda por que probabilidade não é certeza</p>
+                </div>
+                
+                <div class="calculator-card">
+                    <div class="calculator-scenario">
+                        <p><strong>CENÁRIO:</strong> Uma cidade tem <span class="highlight">1 MILHÃO</span> de habitantes. Um crime é cometido. Uma evidência (ex: tipo sanguíneo raro, perfil genético) é encontrada na cena do crime.</p>
+                    </div>
+                    
+                    <div class="calculator-control">
+                        <label for="raritySlider">Raridade da evidência: <span id="rarityValue">1%</span></label>
+                        <input type="range" id="raritySlider" min="0.1" max="5" step="0.1" value="1" class="slider">
+                        <div class="slider-labels">
+                            <span>0.1%</span>
+                            <span>1%</span>
+                            <span>5%</span>
+                        </div>
+                    </div>
+                    
+                    <div class="calculator-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">População total:</span>
+                            <span class="stat-value">1.000.000</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Pessoas com a característica:</span>
+                            <span class="stat-value" id="peopleCount">10.000</span>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-primary btn-full" id="calcButton">CALCULAR PROBABILIDADE REAL</button>
+                    
+                    <div class="calculator-result" id="calcResult" style="display: none;">
+                        <div class="result-warning">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <h4>ATENÇÃO: FALÁCIA DO PROMOTOR</h4>
+                        </div>
+                        <p>Se a evidência está em <span class="result-highlight" id="resultRarity">1%</span> da população,</p>
+                        <p class="result-large"><span class="result-number" id="resultPeople">10.000</span> PESSOAS</p>
+                        <p>na cidade também poderiam ter deixado essa evidência.</p>
+                        
+                        <div class="result-conclusion">
+                            <p>A probabilidade de o suspeito ser o criminoso com base APENAS nessa evidência é de:</p>
+                            <div class="odds-box">
+                                <span class="odds" id="resultOdds">1 em 10.000</span>
+                                <span class="odds-percent" id="resultPercent">(0,01%)</span>
+                            </div>
+                        </div>
+                        
+                        <p class="result-footnote">A evidência é importante, mas não é prova de culpa sem outras pistas que a conectem diretamente ao suspeito no momento do crime.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO: APLICAÇÃO BRASIL (SIMULADOR CCRC) -->
+        <section id="brasil" class="brasil-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">BRASIL</span>
+                    <h2 class="section-title">COMO ISSO ACONTECE <span class="text-red">AQUI?</span></h2>
+                    <p class="section-subtitle">Milhares são presos com base em reconhecimento fotográfico falho e interrogatórios coercitivos</p>
+                </div>
+                
+                <div class="simulator-card">
+                    <div class="simulator-header">
+                        <h3>COMISSÃO DA VERDADE SOBRE INJUSTIÇAS CRIMINAIS (CCRC) - SIMULADOR</h3>
+                        <p>Você é membro da comissão que revisa condenações suspeitas. Analise o caso abaixo.</p>
+                    </div>
+                    
+                    <div class="case-container">
+                        <div class="case-badge">CASO #47: RIO DE JANEIRO, 2015</div>
+                        
+                        <div class="case-person">
+                            <div class="person-silhouette">
+                                <i class="fas fa-user-circle"></i>
+                            </div>
+                            <div class="person-info">
+                                <h4>CARLOS ANDRADE</h4>
+                                <p>Condenado a 12 anos por roubo</p>
+                                <button class="btn btn-secondary btn-small" id="viewOriginalCase"><i class="fas fa-folder-open"></i> Ver processo original</button>
+                            </div>
+                        </div>
+                        
+                        <div class="case-steps">
+                            <!-- Step 1: Evidência original -->
+                            <div class="case-step">
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <h4>EVIDÊNCIA ORIGINAL</h4>
+                                    <p>Reconhecimento fotográfico: "A vítima reconheceu o suspeito por foto 3 dias após o crime, em um álbum com 6 fotos de pessoas com características similares."</p>
+                                    <button class="btn btn-link" id="viewPhotoArray"><i class="fas fa-images"></i> Ver álbum simulado</button>
+                                    
+                                    <!-- Álbum simulado (inicialmente oculto) -->
+                                    <div class="photo-array" id="photoArray" style="display: none;">
+                                        <div class="photo-grid">
+                                            <div class="photo-item"></div>
+                                            <div class="photo-item"></div>
+                                            <div class="photo-item"></div>
+                                            <div class="photo-item"></div>
+                                            <div class="photo-item"></div>
+                                            <div class="photo-item"></div>
+                                        </div>
+                                        <p class="photo-caption">Foto 3 (destacada) foi a escolhida pela vítima</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Step 2: Parecer da defesa -->
+                            <div class="case-step">
+                                <div class="step-number">2</div>
+                                <div class="step-content">
+                                    <h4>PARECER DA DEFESA</h4>
+                                    <div class="defense-excerpt">
+                                        <i class="fas fa-quote-left"></i>
+                                        <p>"O reconhecimento por foto é extremamente falível. Estudos mostram que a memória de testemunhas é contaminada pelo estresse e pelo intervalo de tempo. Além disso, não houve reconhecimento pessoal posterior. O álbum apresentado continha apenas suspeitos, não fotos aleatórias, induzindo a escolha."</p>
+                                        <p class="citation">— Innocence Project Brasil</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Step 3: Decisão -->
+                            <div class="case-step">
+                                <div class="step-number">3</div>
+                                <div class="step-content">
+                                    <h4>SUA DECISÃO</h4>
+                                    <p>Com base no que aprendeu sobre vieses, você recomendaria a revisão deste caso?</p>
+                                    
+                                    <div class="decision-buttons">
+                                        <button class="btn btn-decision" id="decisionYes"><i class="fas fa-check"></i> SIM, REVISAR</button>
+                                        <button class="btn btn-decision" id="decisionNo"><i class="fas fa-times"></i> NÃO REVISAR</button>
+                                    </div>
+                                    
+                                    <!-- Feedback (inicialmente oculto) -->
+                                    <div class="decision-feedback" id="feedbackYes" style="display: none;">
+                                        <div class="feedback-correct">
+                                            <i class="fas fa-check-circle"></i>
+                                            <div>
+                                                <h5>CORRETO!</h5>
+                                                <p>O reconhecimento fotográfico é uma das principais causas de condenações injustas no Brasil. Você identificou o viés de confirmação na construção da prova. Casos reais como o de <strong>Oziel Alves</strong> (51 dias preso injustamente) mostram a importância da revisão.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="decision-feedback" id="feedbackNo" style="display: none;">
+                                        <div class="feedback-warning">
+                                            <i class="fas fa-exclamation-triangle"></i>
+                                            <div>
+                                                <h5>ATENÇÃO!</h5>
+                                                <p>Estudos mostram que reconhecimento fotográfico isolado tem alto índice de erro. Talvez seja importante revisar este caso. Reveja os vieses na seção anterior.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <div class="footer-logo">
+                        <img src="assets/images/logo.svg" alt="A Falsa Certeza" width="30" height="30">
+                        <span>A Falsa Certeza</span>
+                    </div>
+                    <p>Projeto educacional sobre vieses cognitivos no sistema de justiça criminal. Inspirado no Innocence Project e em casos reais.</p>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Conteúdo</h4>
+                    <ul>
+                        <li><a href="#quiz">Quiz Diagnóstico</a></li>
+                        <li><a href="#vieses">Vieses Cognitivos</a></li>
+                        <li><a href="#caso-real">Caso Nealon/Gregory</a></li>
+                        <li><a href="#calculadora">Calculadora</a></li>
+                        <li><a href="#brasil">Aplicação Brasil</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-references">
+                    <h4>Referências</h4>
+                    <ul>
+                        <li><a href="https://innocenceproject.org" target="_blank">Innocence Project</a></li>
+                        <li><a href="https://www.bbc.co.uk/iplayer" target="_blank">BBC iPlayer - A Confession</a></li>
+                        <li><a href="https://implicit.harvard.edu" target="_blank">Harvard IAT</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2026 A Falsa Certeza · Livre para uso educacional</p>
+                <p>Dados simulados para fins didáticos · Nenhuma imagem real de envolvidos</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript principal -->
+    <script src="script.js"></script>
+</body>
+</html>
